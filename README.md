@@ -15,6 +15,18 @@ pip install .            # or: pip install -e ".[test]"
 
 Requires Python 3.9+ and Pillow.
 
+## Browser version
+
+`web/index.html` is a drag-and-drop version of the same tool. Open it in any
+modern browser (double-click it, or serve the `web/` folder statically). It runs
+entirely client-side: no uploads, no network requests, works offline.
+
+- Drop files or whole folders, or click to choose; see what was removed per file
+  (AI-related items flagged); download each file or everything as a `.zip`.
+- PNG, JPEG and WebP only. GIF/BMP/TIFF need the command-line tool.
+- `web/strip.js` is a line-for-line port of the Python stripper. The test suite
+  checks that it produces byte-identical output to the Python version.
+
 ## Usage
 
 ```bash
@@ -63,3 +75,5 @@ Orientation is preserved as a tiny orientation-only EXIF block.
 ```bash
 pip install -e ".[test]" && pytest
 ```
+
+The browser/Python parity tests need `node` and are skipped without it.
